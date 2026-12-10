@@ -15,6 +15,9 @@ jobs:
   build-play:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC for the AWS role
     steps:
       - name: Checkout
         uses: actions/checkout@v2
@@ -30,8 +33,7 @@ jobs:
         if: ${{ github.event_name == 'push' || github.event_name == 'release' || github.event_name == 'workflow_dispatch' }}
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: arn:aws:iam::458972843250:role/github-actions-ci
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Login to Amazon ECR
